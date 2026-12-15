@@ -2,8 +2,8 @@
 
 - **Họ tên:** Nguyễn Nhật Minh
 - **Lớp:** HN-K25-CNTT1
-- **Link repository:**
-- **Máy đo (CPU, hệ điều hành) và phiên bản Python:**Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz, Windows 10, Python 3.14
+- **Link repository:** https://github.com/nhatminhhangbot/HN-K25-CNTT1_IT301_MiniProject01
+- **Máy đo (CPU, hệ điều hành) và phiên bản Python:** Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz, Windows 10, Python 3.14
 
 ## 1. Lựa chọn cấu trúc dữ liệu
 
