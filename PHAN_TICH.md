@@ -30,12 +30,12 @@
 
 ## 3. Số đo hiệu năng (chức năng 10 trên máy của bạn)
 
-| n | list.pop(0) (ms) | LinkedQueue (ms) | deque (ms)
-| 20000 | 39.6 | 4.7 | 1.2
-| 40000 | 157.3 | 9.6 | 2.3
-| 80000 | 734.6 | 22.8 | 6.1
+| `n` | `list.pop(0)` (ms) | `LinkedQueue` (ms) | `deque` (ms) |
+| 20000 | 39.6 | 4.7 | 1.2 |
+| 40000 | 157.3 | 9.6 | 2.3 |
+| 80000 | 734.6 | 22.8 | 6.1 |
 
-Nhận xét: Khi `n` gấp đôi (từ `20000` lên `40000` rồi lên `80000`), thời gian của `list.pop(0)` tăng khoảng 4 lần (`39.6` ms -> `157.3` ms -> `734.6` ms) vì mỗi lần `pop(0)` phải dịch chuyển toàn bộ phần tử còn lại sang trái nên tổng chi phí tăng bậc hai theo `n` ($O(n^2)$). Ngược lại, thời gian của `LinkedQueue` (`4.7` ms -> `9.6` ms -> `22.8` ms) và `deque` (`1.2` ms -> `2.3` ms -> `6.1` ms) chỉ tăng khoảng 2 lần khi `n` gấp đôi do mỗi lần lấy đầu hàng tốn $O(1)$ nên tổng chi phí tuyến tính ($O(n)$), trong đó `deque` nhanh hơn nhờ cài đặt bằng mã C và tính cục bộ bộ nhớ tốt hơn. Với VoltGo Station, nên dùng cấu trúc hàng đợi có thao tác đầu hàng $O(1)$ (`LinkedQueue` theo ràng buộc tự cài đặt và `collections.deque` khi được phép) để đảm bảo hiệu năng ổn định khi số lượng xe chờ tăng cao.
+**Nhận xét:** Khi `n` gấp đôi (từ `20000` lên `40000` rồi lên `80000`), thời gian của `list.pop(0)` tăng khoảng 4 lần (`39.6 ms -> 157.3 ms -> 734.6 ms`) vì mỗi lần `pop(0)` phải dịch chuyển toàn bộ phần tử còn lại sang trái nên tổng chi phí tăng bậc hai theo `n` ($O(n^2)$). Ngược lại, thời gian của `LinkedQueue` (`4.7 ms -> 9.6 ms -> 22.8 ms`) và `deque` (`1.2 ms -> 2.3 ms -> 6.1 ms`) chỉ tăng khoảng 2 lần khi `n` gấp đôi do mỗi lần lấy đầu hàng tốn $O(1)$ nên tổng chi phí tuyến tính ($O(n)$), trong đó `deque` nhanh hơn nhờ cài đặt bằng mã C và tính cục bộ bộ nhớ tốt hơn. Với VoltGo Station, nên dùng cấu trúc hàng đợi có thao tác đầu hàng $O(1)$ (`LinkedQueue` theo ràng buộc tự cài đặt và `collections.deque` khi được phép) để đảm bảo hiệu năng ổn định khi số lượng xe chờ tăng cao.
 
 ## 4. Phân tích mã do AI sinh (ai_thong_ke.py)
 
